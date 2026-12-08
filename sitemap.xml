@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://johnacharles.co/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://johnacharles.co/</loc></url>
+  <url><loc>https://johnacharles.co/websites/</loc></url>
+  <url><loc>https://johnacharles.co/local-seo/</loc></url>
+  <url><loc>https://johnacharles.co/care-plans/</loc></url>
+  <url><loc>https://johnacharles.co/work/</loc></url>
+  <url><loc>https://johnacharles.co/work/royal-concrete/</loc></url>
+  <url><loc>https://johnacharles.co/work/roofing-guys/</loc></url>
+  <url><loc>https://johnacharles.co/work/safe-harbor/</loc></url>
+  <url><loc>https://johnacharles.co/about/</loc></url>
+  <url><loc>https://johnacharles.co/resume/</loc></url>
+  <url><loc>https://johnacharles.co/contact/</loc></url>
 </urlset>

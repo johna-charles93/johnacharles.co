@@ -39,7 +39,7 @@
   const cursorDot = document.querySelector(".cursor-dot");
   const cursorRing = document.querySelector(".cursor-ring");
 
-  if (!isTouch) {
+  if (!isTouch && cursorDot && cursorRing) {
     let mx = 0, my = 0, rx = 0, ry = 0;
     window.addEventListener("mousemove", (e) => {
       mx = e.clientX; my = e.clientY;
@@ -57,7 +57,7 @@
       el.addEventListener("mouseenter", () => cursorRing.classList.add("grow"));
       el.addEventListener("mouseleave", () => cursorRing.classList.remove("grow"));
     });
-  } else {
+  } else if (cursorDot && cursorRing) {
     cursorDot.style.display = "none";
     cursorRing.style.display = "none";
   }
@@ -83,10 +83,10 @@
 
   function onScroll() {
     const y = window.scrollY;
-    nav.classList.toggle("scrolled", y > 40);
+    if (nav) nav.classList.toggle("scrolled", y > 40);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? (y / max) * 100 : 0;
-    scrollProgressFill.style.width = pct + "%";
+    if (scrollProgressFill) scrollProgressFill.style.width = pct + "%";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -94,10 +94,8 @@
   /* ---------------- Mobile menu ---------------- */
   const navBurger = document.getElementById("navBurger");
   const mobileMenu = document.getElementById("mobileMenu");
-  navBurger.addEventListener("click", () => {
-    mobileMenu.classList.toggle("open");
-  });
-  mobileMenu.querySelectorAll("a").forEach((a) =>
+  if (navBurger && mobileMenu) navBurger.addEventListener("click", () => { mobileMenu.classList.toggle("open"); });
+  if (mobileMenu) mobileMenu.querySelectorAll("a").forEach((a) =>
     a.addEventListener("click", () => mobileMenu.classList.remove("open"))
   );
 
@@ -172,31 +170,6 @@
       el.style.transitionDelay = `${0.5 + i * 0.1}s`;
     });
   }
-
-  /* ---------------- Animated stat counters ---------------- */
-  const statEls = document.querySelectorAll(".stat-num");
-  const statIO = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = parseInt(el.dataset.count, 10) || 0;
-        const dur = 1400;
-        const start = performance.now();
-        function tick(now) {
-          const p = Math.min(1, (now - start) / dur);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.floor(eased * target);
-          if (p < 1) requestAnimationFrame(tick);
-          else el.textContent = target;
-        }
-        requestAnimationFrame(tick);
-        statIO.unobserve(el);
-      });
-    },
-    { threshold: 0.4 }
-  );
-  statEls.forEach((el) => statIO.observe(el));
 
   /* ---------------- Tilt cards ---------------- */
   if (!isTouch) {
@@ -387,8 +360,10 @@
       const phone = document.getElementById("cf-phone").value.trim();
       const message = document.getElementById("cf-message").value.trim();
       const botField = document.querySelector('[name="bot-field"]').value;
+      const businessType = document.getElementById("cf-company").value.trim();
+      const budgetRange = document.getElementById("cf-budget").value;
 
-      if (!name || !email || !message) {
+      if (!name || !email || !businessType || !budgetRange || !message) {
         cfStatus.textContent = "Please enter your name, email, and project details before sending.";
         cfStatus.className = "form-status error";
         return;
@@ -399,10 +374,10 @@
       cfStatus.className = "form-status";
 
       try {
-        const res = await fetch("contact-handler.php", {
+        const res = await fetch("/contact-handler.php", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({ name, email, phone, message, "bot-field": botField }).toString(),
+          body: new URLSearchParams({ name, email, phone, message, business_type: businessType, budget_range: budgetRange, "bot-field": botField }).toString(),
         });
         const data = await res.json();
         if (!data.success) throw new Error(data.message || "Submission failed");
@@ -410,7 +385,7 @@
         cfStatus.className = "form-status success";
         contactForm.reset();
       } catch (err) {
-        fallbackMailto(name, email, message, phone);
+        fallbackMailto(name, email, `${message}\nBusiness type: ${businessType}\nBudget range: ${budgetRange}`, phone);
       } finally {
         cfSubmit.disabled = false;
       }
@@ -458,20 +433,6 @@
       if (lenis) lenis.start();
       const btn = lastCard && lastCard.querySelector(".work-open");
       if (btn) btn.focus({ preventScroll: true });
-    });
-  }
-
-  /* ---------------- Phone reveal ---------------- */
-  const phoneReveal = document.getElementById("phoneReveal");
-  if (phoneReveal) {
-    phoneReveal.addEventListener("click", () => {
-      const d = phoneReveal.dataset;
-      const pretty = `${d.p1}-${d.p2}-${d.p3}`;
-      const a = document.createElement("a");
-      a.href = `tel:+1${d.p1}${d.p2}${d.p3}`;
-      a.textContent = pretty;
-      phoneReveal.replaceWith(a);
-      if (window.gtag) gtag("event", "phone_reveal");
     });
   }
 
