@@ -572,23 +572,3 @@ body.modal-open{ overflow:hidden; }
 .phone-reveal{ background:none; border:1px solid var(--panel-border); border-radius:100px; padding:8px 16px; font:inherit; font-size:14px; color:var(--ink); cursor:pointer; transition:border-color .3s ease, color .3s ease; }
 .phone-reveal:hover{ border-color:var(--cyan); color:var(--cyan); }
 .cdl-value a[href^="tel:"]:hover{ color:var(--cyan); }
-
-/* Multi-page route helpers */
-.page-intro{ padding-top:190px; min-height:54vh; }
-.page-lede{ max-width:760px; color:var(--ink-dim); font-size:clamp(18px,2vw,22px); line-height:1.7; }
-.page-intro .section-head{ margin-bottom:28px; }
-.services-grid{ grid-template-columns:repeat(3,1fr); }
-.work-card{ display:block; border-radius:var(--radius); overflow:hidden; border:1px solid var(--panel-border); background:var(--panel); }
-.work-media{ min-height:220px; }
-.work-meta{ padding:26px; }
-.work-card .work-open{ display:inline-block; margin-top:16px; }
-.case-study{ padding-top:130px; }
-.case-study .case-media{ max-width:1200px; height:min(45vw,420px); margin:0 auto; border-radius:var(--radius); }
-.case-study .case-body{ max-width:1000px; margin:0 auto; padding-top:40px; }
-.form-field select{ width:100%; padding:24px 0 12px; border:0; border-bottom:1px solid var(--panel-border); background:transparent; color:var(--ink); font:inherit; }
-.form-field select option{ background:#0b0b10; color:var(--ink); }
-.hp-field{ position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
-.footer nav{ display:flex; gap:8px; }
-@media(max-width:900px){.services-grid,.work-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.services-grid,.work-grid{grid-template-columns:1fr}}
-.case-result-heading{font-family:var(--font-display);font-weight:500;font-size:18px;margin-top:28px}

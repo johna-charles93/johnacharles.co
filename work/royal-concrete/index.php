@@ -1,8 +1,0 @@
-<?php $page_title='Royal Concrete Case Study | Johna Charles'; $page_description='Royal Concrete: website, branding, and local search project details.'; $page_path='/work/royal/'; include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php'; ?>
-<main id="top"><section class="case-study"><div class="case-media grad-1"><img src="/img/jc-work-royal-concrete.jpg" alt="Royal Concrete website"></div><div class="case-body"><a href="/work/">← All work</a>
-<span class="case-eyebrow">SEO / Website Redesign · 2023 — Ongoing</span><h1 class="case-title">Royal Concrete</h1><p class="case-lede">A Columbus concrete contractor — driveways, patios, foundations, and decorative work — whose website was holding the business back.</p>
-<div class="case-cols"><div><h4>Problem</h4><p>The old site had little online visibility, few keyword rankings, slow load times, and a 1.2% conversion rate.</p></div><div><h4>What I did</h4><p>Led a full rebrand and mobile-first website redesign; built a custom WordPress site with clear conversion points and service showcases; launched service and service-area pages, on-page optimization, a project gallery, and technical SEO.</p></div></div>
-<h4 class="case-result-heading">Result</h4><p class="case-lede">3.2% conversion rate, up from 1.2%; 370+ organic sessions a month; Phase 1 SEO foundation live.</p>
-<p class="case-role"><span>My role</span>Led strategy, brand, and the SEO rollout from kickoff through launch.</p><p class="case-role">Have a similar project? <a href="/contact/">Get in touch →</a></p>
-</div></section></main>
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>
